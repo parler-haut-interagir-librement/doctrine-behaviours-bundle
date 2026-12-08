@@ -1,8 +1,25 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/doctrine-behaviours-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.1-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/doctrine-behaviours` 0.3.2-alpha, whose `Tree::children()` and `Tree::descendants()` escape the
+  wildcards of the path they read under; earlier versions are no longer accepted.
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.4, `phil/search-bundle` 0.3 and `phil/slug-bundle` 0.2,
+  the minor versions of their main branches and no earlier one, so that the package installs on its own beside those
+  bundles.
+- Requires the latest minor of each dependency (`doctrine/doctrine-bundle` 3.4), and of each development requirement
+  (`doctrine/orm` 3.8, `doctrine/dbal` 4.6).
 
 ## 0.3.0-alpha - 2026-11-20
 
