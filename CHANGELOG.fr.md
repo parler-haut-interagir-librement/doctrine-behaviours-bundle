@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4d94f205d97b2d433c4f94839e878ae84936f6ed1dd73c0e82d0f456786dbff3 -->
+<!-- phil-dev source-sha256=9ddb91abbe7dc002df9056c092d603470a1c4f0e3cbf3a5bd6976297b44f86bf -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/doctrine-behaviours-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.3-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/privacy-bundle` 0.6, la version mineure publiée le 2026-12-11, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- `versions.former_ciphers` nomme les services `VersionCipher` des algorithmes qui ont scellé les versions avant
+  `versions.cipher`, donnés à `Versions` comme ses `formerCiphers` : ils ouvrent et ne scellent jamais, quoi que dise
+  `versions.personal_fields`, pour qu'un nouvel algorithme ne laisse pas fermées les versions scellées avant lui. Un
+  service nommé deux fois, ou aussi comme `versions.cipher` tant que `personal_fields` vaut `encrypt`, est refusé.
+- Refuse `symfony/security-core` et `symfony/workflow` avant la 8.2.2 quand ils sont installés : le paquet s'en sert à
+  l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les
+  versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/security-core` `CVE-2026-149612`,
+  `CVE-2026-151742` et `CVE-2026-149627` ; `symfony/workflow` `CVE-2026-151742`.
+- Exige `phil/doctrine-behaviours` 0.4.1-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont
+  plus acceptées.
 
 ## 0.3.2-alpha - 2026-12-11
 
