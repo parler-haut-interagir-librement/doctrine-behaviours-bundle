@@ -6,6 +6,19 @@ All notable changes to `phil/doctrine-behaviours-bundle` will be documented in t
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.4-alpha - 2026-12-29
+
+### Security
+
+- Refuses `phil/slug-bundle` before 0.3.0-alpha when installed, where MySQL mixed the histories of two subjects; earlier
+  versions are no longer accepted.
+
+### Changed
+
+- The development requirements take `phil/search-bundle` 0.6, the minor version released with it, and no earlier one.
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
 ## 0.3.3-alpha - 2026-12-18
 
 ### Changed
